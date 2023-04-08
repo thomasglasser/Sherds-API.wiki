@@ -31,10 +31,10 @@ Then, add the mod to your dependencies block:
 ```java
 dependencies {
     // Fabric/Quilt
-    include modImplementation("curse.maven:shardsapi-847583:<file_id>")
+    include modImplementation("curse.maven:shardsapi-847583:<file_id>-sources-<sources_file_id>")
     
     // Forge
-    implementation fg.deobf("curse.maven:dynamiclights-847583:<file_id>")
+    implementation fg.deobf("curse.maven:dynamiclights-847583:<file_id>-sources-<sources_file_id>")
     jarJar(group: "dev.thomasglasser.shardsapi", name: "shardsapi", version: "[<mod_version>,<next_major_mod_version>)")
 }
 ```
