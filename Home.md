@@ -6,7 +6,7 @@ Note: You must add the item to the `minecraft:decorated_pot_shards` tag for it t
 
 This mod can be Jar-in-Jar'd so the user doesn't have to download anything.
 
-# How to Use
+## How to Use
 Anytime after your variables are initalized, place this line of code with the item and pattern keys adjusted:
 `PotteryShardRegistry.register(new ResourceLocation(MyMod.MOD_ID, "my_item"), ModPatterns.MY_PATTERN);`.
 This also accepts Suppliers and RegistryObjects.
@@ -18,5 +18,5 @@ Some examples:
 
 The item can be anything vanilla or modded that is not already registered as a pattern holder. A pattern can be applied to an unlimited number of items, but an item can only be associated with one pattern. The pattern texture **must** be located at `assets/<modid>/textures/entity/decorated_pot/<id>.png`.
 
-## Tag It!
+### Tag It!
 Make sure your item registered is part of the `minecraft:decorated_pot_shards` tag, located at `data/minecraft/tags/items/decorated_pot_shards.json`
