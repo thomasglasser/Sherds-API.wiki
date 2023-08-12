@@ -1,4 +1,6 @@
-The new pottery shards are a nice feature, but they're a pain to add since they're a bit hardcoded. With this API you can type 1 line of code and get a pattern on a pot in no time! (Item and pattern not included)
+The new pottery shards are a nice feature, but they're a pain to add since they're a bit hardcoded. 
+# For versions below 4.0.0:
+With this API you can type 1 line of code and get a pattern on a pot in no time! (Item and pattern not included)
 
 Note: You must add the item to the `minecraft:decorated_pot_shards` tag for it to work in the recipe
 
