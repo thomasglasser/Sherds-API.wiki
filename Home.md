@@ -8,7 +8,7 @@ The "pattern" field holds the id of your pattern, which determines its texture l
 ### ***assets/<pack_id>/textures/entity/decorated_pot/<**id**>.png***
 Place the json file you created in a data pack at   
 ### ***data/<pack_id>/sherdsapi/sherd/<**id**>.json***
-Lastly, add your item to the `minecraft:decorated_pot_sherds` so it can be used in the recipe. For help, see https://minecraft.fandom.com/wiki/Tag   
+Lastly, add your item to the `minecraft:decorated_pot_sherds` item tag so it can be used in the recipe. For help, see https://minecraft.fandom.com/wiki/Tag   
 <br>
 Done! Your sherd should now be craftable and showing up in enabled worlds. Happy sherding!
 <br>
