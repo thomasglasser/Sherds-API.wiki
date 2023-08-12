@@ -1,8 +1,33 @@
-The new pottery shards are a nice feature, but they're a pain to add since they're a bit hardcoded. 
+# For versions 4.0.0 and above:
+All it takes to make a sherd is 2 json files and a texture.
+### Note: If you are a mod developer, datagen is highly recommended and natively supported. See `SherdForgeDatagenSuite` for builtin Forge support or `SherdDatagenSuite` for other loaders, which you must implement yourself. The mod itself has an example of Forge datagen located at `dev/thomasglasser/sherdsapi/impl/data/SherdsApiDataGenerators.java`   
+First, go to https://jsons.thomasglasser.dev/partners/sherdsapi/sherd/ and make a file for your sherd.  
+The "item" field can be any item's ResourceLocation (a.k.a. ID or Identifier), vanilla or modded (example: "minecraft:cow_spawn_egg" or "minejago:scythe_of_quakes") that will be used in the recipe.   
+The "pattern" field holds the id of your pattern, which determines its texture location.   
+***Your texture MUST be in a resource pack on the client located at***   
+### ***assets/<pack_id>/textures/entity/decorated_pot/<**id**>.png***
+Place the json file you created in a data pack at   
+### ***data/<pack_id>/sherdsapi/sherd/<**id**>.json***
+Lastly, add your item to the `minecraft:decorated_pot_sherds` so it can be used in the recipe. For help, see https://minecraft.fandom.com/wiki/Tag   
+<br>
+Done! Your sherd should now be craftable and showing up in enabled worlds. Happy sherding!
+<br>
+## Overriding vanilla sherds
+With the new system, vanilla patterns can now be overridden. Simply make a sherd json with the same item as an existing pattern and it will automatically apply your pattern instead.
+Example:
+```json
+{
+  "item": "minecraft:heart_pottery_sherd",
+  "pattern": "sherdsapi:api"
+}
+``` 
+will show the "API" pattern when the heart sherd is applied.
+<br>
+<br>
 # For versions below 4.0.0:
 With this API you can type 1 line of code and get a pattern on a pot in no time! (Item and pattern not included)
 
-Note: You must add the item to the `minecraft:decorated_pot_shards` tag for it to work in the recipe
+Note: You must add the item to the `minecraft:decorated_pot_sherds` tag for it to work in the recipe
 
 This mod can be Jar-in-Jar'd so the user doesn't have to download anything.
 
@@ -19,4 +44,4 @@ Some examples:
 The item can be anything vanilla or modded that is not already registered as a pattern holder. A pattern can be applied to an unlimited number of items, but an item can only be associated with one pattern. The pattern texture **must** be located at `assets/<modid>/textures/entity/decorated_pot/<id>.png`.
 
 ### Tag It!
-Make sure your item registered is part of the `minecraft:decorated_pot_shards` tag, located at `data/minecraft/tags/items/decorated_pot_shards.json`
+Make sure your item registered is part of the `minecraft:decorated_pot_sherds` tag, located at `data/minecraft/tags/items/decorated_pot_sherds.json`
