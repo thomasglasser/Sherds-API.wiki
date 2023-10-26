@@ -11,10 +11,10 @@ Then, add the mod to your dependencies block:
 ```java
 dependencies {
     // Fabric/Quilt
-    include modImplementation("maven.modrinth:shardsapi:<mod_version>-fabric")
+    include modImplementation("maven.modrinth:shardsapi:<mod_version>+Fabric")
     
     // Forge
-    implementation fg.deobf("maven.modrinth:shardsapi:<mod_version>-forge")
+    implementation fg.deobf("maven.modrinth:shardsapi:<mod_version>+Forge")
     jarJar(group: "dev.thomasglasser.shardsapi", name: "shardsapi", version: "[<mod_version>,<next_major_mod_version>)")
 }
 ```
