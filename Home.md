@@ -14,7 +14,7 @@ Lastly, add your item to the `minecraft:decorated_pot_sherds` item tag so it can
 
 Done! Your sherd should now be craftable and showing up in enabled worlds. Happy sherding!
 
-## Overriding vanilla sherds
+### Overriding vanilla sherds
 With the new system, vanilla patterns can now be overridden. Simply make a sherd json with the same item as an existing pattern and it will automatically apply your pattern instead.   
 For example,
 ```json
