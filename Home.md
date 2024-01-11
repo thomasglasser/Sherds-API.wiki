@@ -1,6 +1,10 @@
 # For versions 4.0.0 and above:
 All it takes to make a sherd is 2 json files and a texture.
-### Note: If you are a mod developer, datagen is highly recommended and natively supported. See `SherdForgeDatagenSuite` for builtin Forge support or `SherdDatagenSuite` for other loaders, which you must implement yourself. The mod itself has an example of Forge datagen located at `dev/thomasglasser/sherdsapi/impl/data/SherdsApiDataGenerators.java`   
+### For Mod Developers
+Datagen is highly recommended and natively supported. See `ForgeSherdDatagenSuite` for builtin NeoForge support, `FabricSherdDatagenSuite` for native Fabric support, or `SherdDatagenSuite` for other loaders, which you must implement yourself. The mod itself has an example of Forge datagen located at `dev/thomasglasser/sherdsapi/impl/data/SherdsApiDataGenerators.java`
+
+It is recommended to `include` this API to avoid an additional download by users. This can be done with the `include` keyword on Fabric/Quilt and the [Jar-In-Jar](https://docs.neoforged.net/neogradle/docs/dependencies/jarinjar/) system on NeoForge.
+### For Datapack Developers
 First, go to https://jsons.thomasglasser.dev/partners/sherdsapi/sherd/ and make a file for your sherd.  
 The "item" field can be any item's ResourceLocation (a.k.a. ID or Identifier), vanilla or modded (example: "minecraft:cow_spawn_egg" or "minejago:scythe_of_quakes") that will be used in the recipe.   
 The "pattern" field holds the id of your pattern, which determines its texture location.   
