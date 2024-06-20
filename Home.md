@@ -7,13 +7,6 @@ It is recommended to `include` this API to avoid an additional download by playe
 In your repositories block, paste:
 ```groovy
     maven {
-        name = 'TommyLib'
-        url = 'https://dl.cloudsmith.io/public/thomasglasser/tommylib/maven/'
-        content {
-            includeGroupAndSubgroups("dev.thomasglasser.tommylib")
-        }
-    }
-    maven {
         name = 'Sherds API'
         url = 'https://dl.cloudsmith.io/public/thomasglasser/sherdsapi/maven/'
         content {
