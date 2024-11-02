@@ -1,4 +1,42 @@
-All it takes to make a sherd pattern is 2 json files and a texture.
+All it takes to make a sherd pattern is a texture file.
+
+### For Players and Map Makers
+When using the `/give` command or functions to add an item to the inventory, set the `sherdsapi:sherd_pattern` component to a resource location and have a resource pack provide a texture at `assets/<namespace>/textures/entity/decorated_pot/<path>.png` Voila! That item can now be used in the decorated pot recipe and will display the pattern on decorated pots.
+
+#### Custom Items
+With the new 1.21.3 changes, resource packs can add completely custom sherds by changing the `item_name`, `item_model`, and `sherdsapi:sherd_pattern` components!
+
+### For Mod Developers
+Upon registration, add the `sherdsapi:sherd_pattern` component to your item's default components and put the texture in `assets/<namespace>/textures/entity/decorated_pot/<path>.png`. Voila! Your sherd will now render on pots and can be used in the decorated pot recipe!
+
+It is recommended to `include` this API to avoid an additional download by players. This can be done with the `include` keyword on Fabric/Quilt and the [Jar-In-Jar](https://docs.neoforged.net/neogradle/docs/dependencies/jarinjar/) system on NeoForge.
+
+In your repositories block, paste:
+```groovy
+    maven {
+        name = 'Sherds API'
+        url = 'https://dl.cloudsmith.io/public/thomasglasser/sherdsapi/maven/'
+        content {
+            includeGroupAndSubgroups("dev.thomasglasser.sherdsapi")
+        }
+    }
+```
+
+Then put one of these lines in your `dependencies` block:
+#### NeoForge
+```groovy
+implementation "dev.thomasglasser.sherdsapi:sherdsapi-neoforge-${minecraft_version}:${sherdsapi_version}"
+```
+#### Fabric/Quilt
+```groovy
+modImplementation "dev.thomasglasser.sherdsapi:sherdsapi-fabric-${minecraft_version}:${sherdsapi_version}"
+```
+#### Common
+```groovy
+implementation "dev.thomasglasser.sherdsapi:sherdsapi-common-${minecraft_version}:${sherdsapi_version}"
+```
+
+# For versions below 6.0.0:
 ### For Mod Developers
 Datagen is highly recommended and natively supported. See [NeoForgeSherdDatagenSuite](https://github.com/thomasglasser/Sherds-API/blob/1.20.4/neoforge/src/main/java/dev/thomasglasser/sherdsapi/api/data/NeoForgeSherdDatagenSuite.java) for builtin NeoForge support, [FabricSherdDatagenSuite](https://github.com/thomasglasser/Sherds-API/blob/1.20.4/fabric/src/main/java/dev/thomasglasser/sherdsapi/api/data/FabricSherdDatagenSuite.java) for builtin Fabric support, or [BaseSherdDatagenSuite](https://github.com/thomasglasser/Sherds-API/blob/1.20.4/common/src/main/java/dev/thomasglasser/sherdsapi/api/data/BaseSherdDatagenSuite.java) to implement your own. The mod itself has an example of NeoForge datagen located at [ExampleNeoForgeDataGenerator.java](https://github.com/thomasglasser/Sherds-API/blob/1.20.4/neoforge/src/main/java/dev/thomasglasser/sherdsapi/example/ExampleNeoForgeDataGenerator.java) and Fabric datagen at [ExampleFabricDataGenerator.java](https://github.com/thomasglasser/Sherds-API/blob/1.20.4/fabric/src/main/java/dev/thomasglasser/sherdsapi/example/ExampleFabricDataGenerator.java)
 
