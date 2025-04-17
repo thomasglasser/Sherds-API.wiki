@@ -4,7 +4,7 @@ All it takes to make a sherd pattern is a texture file.
 When using the `/give` command or functions to add an item to the inventory, set the `sherdsapi:sherd_pattern` component to a resource location and have a resource pack provide a texture at `assets/<namespace>/textures/entity/decorated_pot/<path>.png` Voila! That item can now be used in the decorated pot recipe and will display the pattern on decorated pots.
 
 #### Custom Items
-With the new 1.21.3 changes, resource packs can add completely custom sherds by changing the `item_name`, `item_model`, and `sherdsapi:sherd_pattern` components!
+With the new 1.21.3+ changes, resource packs can add completely custom sherds by changing the `item_name`, `item_model`, and `sherdsapi:sherd_pattern` components!
 
 ### For Mod Developers
 Upon registration, add the `sherdsapi:sherd_pattern` component to your item's default components and put the texture in `assets/<namespace>/textures/entity/decorated_pot/<path>.png`. Voila! Your sherd will now render on pots and can be used in the decorated pot recipe!
