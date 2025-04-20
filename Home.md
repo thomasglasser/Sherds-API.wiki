@@ -20,6 +20,13 @@ In your repositories block, paste:
             includeGroupAndSubgroups("dev.thomasglasser.sherdsapi")
         }
     }
+    maven {
+        name = 'TommyLib'
+        url = 'https://dl.cloudsmith.io/public/thomasglasser/tommylib/maven/'
+        content {
+            includeGroupAndSubgroups("dev.thomasglasser.tommylib")
+        }
+    }
 ```
 
 Then put one of these lines in your `dependencies` block:
