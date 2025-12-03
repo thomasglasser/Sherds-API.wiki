@@ -13,19 +13,23 @@ It is recommended to `include` this API to avoid an additional download by playe
 
 In your repositories block, paste:
 ```groovy
-    maven {
-        name = 'Sherds API'
-        url = 'https://dl.cloudsmith.io/public/thomasglasser/sherdsapi/maven/'
-        content {
-            includeGroupAndSubgroups("dev.thomasglasser.sherdsapi")
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Sherds API'
+                url = 'https://dl.cloudsmith.io/public/thomasglasser/sherdsapi/maven/'
+            }
         }
+        filter { includeGroupAndSubgroups "dev.thomasglasser.sherdsapi" }
     }
-    maven {
-        name = 'TommyLib'
-        url = 'https://dl.cloudsmith.io/public/thomasglasser/tommylib/maven/'
-        content {
-            includeGroupAndSubgroups("dev.thomasglasser.tommylib")
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'TommyLib'
+                url = 'https://dl.cloudsmith.io/public/thomasglasser/tommylib/maven/'
+            }
         }
+        filter { includeGroupAndSubgroups "dev.thomasglasser.tommylib" }
     }
 ```
 
