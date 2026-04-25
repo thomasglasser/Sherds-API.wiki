@@ -9,8 +9,6 @@ With the new 1.21.3+ changes, resource packs can add completely custom sherds by
 ### For Mod Developers
 Upon registration, add the `sherdsapi:sherd_pattern` component to your item's default components and put the texture in `assets/<namespace>/textures/entity/decorated_pot/<path>.png`. Voila! Your sherd will now render on pots and can be used in the decorated pot recipe!
 
-It is recommended to `include` this API to avoid an additional download by players. This can be done with the `include` keyword on Fabric/Quilt and the [Jar-In-Jar](https://docs.neoforged.net/neogradle/docs/dependencies/jarinjar/) system on NeoForge.
-
 In your repositories block, paste:
 ```groovy
     exclusiveContent {
