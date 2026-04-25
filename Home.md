@@ -38,6 +38,9 @@ implementation "dev.thomasglasser.sherdsapi:sherdsapi-neoforge-${minecraft_versi
 ```
 #### Fabric/Quilt
 ```groovy
+// 26.1+
+implementation "dev.thomasglasser.sherdsapi:sherdsapi-fabric-${minecraft_version}:${sherdsapi_version}"
+// Below 26.1
 modImplementation "dev.thomasglasser.sherdsapi:sherdsapi-fabric-${minecraft_version}:${sherdsapi_version}"
 ```
 #### Common
