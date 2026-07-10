@@ -9,7 +9,24 @@ With the new 1.21.3+ changes, resource packs can add completely custom sherds by
 ### For Mod Developers
 Upon registration, add the `sherdsapi:sherd_pattern` component to your item's default components and put the texture in `assets/<namespace>/textures/entity/decorated_pot/<path>.png`. Voila! Your sherd will now render on pots and can be used in the decorated pot recipe!
 
+
 In your repositories block, paste:
+> For versions above 8.0.0 in 26.1 and 7.0.0 in 1.21.1
+```groovy
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Sherds API'
+                url = 'https://maven.thomasglasser.dev/releases'
+            }
+        }
+        filter { 
+            includeGroupAndSubgroups("dev.thomasglasser.sherdsapi")
+            includeGroupAndSubgroups("dev.thomasglasser.tommylib")
+        }
+    }
+```
+> For other versions
 ```groovy
     exclusiveContent {
         forRepository {
